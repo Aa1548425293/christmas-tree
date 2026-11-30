@@ -14,6 +14,25 @@ https://aa1548425293.github.io/christmas-tree/
 
 ![预览](preview-desktop.png)
 
+## 🖼️ 加自己的照片
+
+照片有两种加法：
+
+**1. 临时看（只有你自己浏览器里能看到）**
+
+打开页面 → 左侧「资源管理」→「上传照片」→ 选图。照片存在浏览器 IndexedDB 里，换设备或别人打开链接都看不到。
+
+**2. 永久加（所有人打开链接都能看到）**
+
+把图片放进仓库的 `photos/` 目录，按 `1.jpg`、`2.jpg`、`3.jpg` 连续命名（或写 `photos/manifest.json` 清单），刷新页面就会自动挂到树上。详见 [photos/README.md](photos/README.md)。
+
+```bash
+# 本地加好照片后推送，网站 1 分钟后自动更新
+git add photos && git commit -m "add photos" && git push
+```
+
+也可以在 GitHub 网页里进 `photos/` 目录 → Add file → Upload files 直接传。
+
 ## ✨ 功能
 
 | 模块 | 说明 |

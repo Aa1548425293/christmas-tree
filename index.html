@@ -241,7 +241,8 @@ const DB_NAME = "GrandTreeDB_v17_Clean";
                 if(!EXPORTED_DATA) loadTextConfig();
                 
                 const ps=await loadPhotosFromDB(); 
-                if(ps?.length>0){ photoMeshGroup.clear(); particleSystem=particleSystem.filter(p=>p.type!=='PHOTO'); ps.forEach(i=>createPhotoTexture(i.data, i.id)); } 
+                if(ps?.length>0){ photoMeshGroup.clear(); particleSystem=particleSystem.filter(p=>p.type!=='PHOTO'); ps.forEach(i=>createPhotoTexture(i.data, i.id)); }
+                await loadStaticPhotos(!!(ps&&ps.length));
                 
                 const ms=await loadMusicFromDB(); 
                 if(ms){ bgmAudio.src=URL.createObjectURL(ms); if(EXPORTED_DATA) { document.body.addEventListener('click', () => { if(!isMusicPlaying) toggleMusicPlay(); }, { once: true }); } updatePlayBtnUI(false); } 
@@ -444,6 +445,29 @@ window.addEventListener('keydown', (e) => {
             };
             img.onerror=()=>console.warn('photo decode failed',id);
             img.src=b;
+        }
+        const STATIC_PHOTO_DIR = './photos/';
+        function probeImage(url){return new Promise(res=>{const im=new Image();im.onload=()=>res(true);im.onerror=()=>res(false);im.src=url;});}
+        async function loadStaticPhotos(hasDbPhotos){
+            // 仓库 photos/ 目录里的照片：有 manifest.json 就按清单加载，否则自动探测 1.jpg、2.jpg……
+            const list=[];
+            try{
+                const r=await fetch(STATIC_PHOTO_DIR+'manifest.json',{cache:'no-cache'});
+                if(r.ok){const j=await r.json();if(Array.isArray(j.files))j.files.forEach(f=>list.push(STATIC_PHOTO_DIR+f));}
+            }catch(e){}
+            if(!list.length){
+                const exts=['jpg','jpeg','png','webp'];
+                for(let i=1;i<=30;i++){
+                    let hit=null;
+                    for(const ext of exts){const u=`${STATIC_PHOTO_DIR}${i}.${ext}`;if(await probeImage(u)){hit=u;break;}}
+                    if(!hit) break;
+                    list.push(hit);
+                }
+            }
+            if(!list.length) return list;
+            if(!hasDbPhotos){ photoMeshGroup.clear(); particleSystem=particleSystem.filter(p=>p.type!=='PHOTO'); }
+            list.forEach((u,i)=>createPhotoTexture(u,'static-'+i));
+            return list;
         }
         function addPhotoToScene(t,id,imgObj){
             const aspect=imgObj.width/imgObj.height; let w=1.2,h=1.2; if(aspect>1)h=w/aspect; else w=h*aspect;
