@@ -1,0 +1,22 @@
+Christmas Tree v17.6.5 — 来源与署名
+====================================
+
+原版项目 / Original work
+  christmas-tree-generated-by-gemini-3
+  https://github.com/echoezy9527/christmas-tree-generated-by-gemini-3
+  作者：国内某厂 AI 产品经理（代码由 Gemini 3 生成）
+  许可：Apache License 2.0
+
+v17.6 版本整理与修复 / v17.6 consolidation
+  christmas-tree-v17.6
+  https://github.com/Hwescon/christmas-tree-v17.6
+  内容：从飞书文档（12.13号圣诞树代码 V17.6）提取完整单文件应用，
+        修复 5 处被吞掉的换行、照片色彩、手机端适配等。
+
+本仓库 / This repository
+  改动：将 Three.js、MediaPipe tasks-vision、手部识别模型与网页字体全部
+        本地化到 vendor/，移除对 CDN 的依赖，并补充 GitHub Pages 部署配置。
+        未改动视觉与交互逻辑。
+
+除 vendor/ 内附带的第三方库外，本仓库代码沿用 Apache License 2.0。
+第三方库版权归各自作者所有（见 vendor/ 内各 LICENSE / README）。
