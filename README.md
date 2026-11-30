@@ -6,7 +6,7 @@
 
 - 所有依赖（Three.js / MediaPipe / 字体 / 手部识别模型）都已**本地化到 `vendor/`**，不走 CDN，国内网络也能秒开；
 - 保留桌面端 + 手机端自适应布局，手机直接开网址就能玩；
-- 附带 GitHub Actions 工作流，推送即自动发布。
+- 推送到 `main` 分支即自动发布（GitHub Pages 分支部署）。
 
 ![预览](preview-desktop.png)
 
@@ -60,7 +60,7 @@ git remote add origin https://github.com/<你的用户名>/christmas-tree-v17.6.
 git push -u origin main
 ```
 
-然后在仓库 **Settings → Pages** 里把 **Source** 选成 **GitHub Actions**，等 Actions 跑完即可访问：
+然后在仓库 **Settings → Pages** 里把 **Source** 选成 **Deploy from a branch**，分支 `main`、目录 `/ (root)`，保存，等一两分钟即可访问：
 
 ```text
 https://<你的用户名>.github.io/christmas-tree-v17.6/
@@ -68,8 +68,8 @@ https://<你的用户名>.github.io/christmas-tree-v17.6/
 
 ### 方式二：网页上传
 
-1. GitHub 新建公开仓库，名字随意（例如 `christmas-tree-v17.6`）；
-2. 把本目录里的所有文件（含 `.github`、`vendor`、`.nojekyll`）拖进网页上传；
+1. GitHub 新建公开仓库，名字随意（例如 `christmas-tree`）；
+2. 把本目录里的所有文件（含 `vendor`、`.nojekyll`）拖进网页上传；
 3. Settings → Pages → Source 选 **Deploy from a branch**，分支 `main`、目录 `/ (root)`，保存；
 4. 一两分钟后访问 `https://<你的用户名>.github.io/<仓库名>/`。
 
@@ -84,7 +84,6 @@ https://<你的用户名>.github.io/christmas-tree-v17.6/
 │   ├── three/                 # three@0.160.0 + 用到的 addons
 │   ├── mediapipe/             # tasks-vision@0.10.3、wasm、手部模型
 │   └── fonts/                 # Cinzel / Great Vibes / Monoton / Abril Fatface …
-├── .github/workflows/deploy.yml
 ├── .nojekyll
 ├── LICENSE                    # Apache-2.0
 └── NOTICE                     # 原作者与来源说明
