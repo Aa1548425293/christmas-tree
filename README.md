@@ -8,6 +8,10 @@
 - 保留桌面端 + 手机端自适应布局，手机直接开网址就能玩；
 - 推送到 `main` 分支即自动发布（GitHub Pages 分支部署）。
 
+## 🔗 在线体验
+
+https://aa1548425293.github.io/christmas-tree/
+
 ![预览](preview-desktop.png)
 
 ## ✨ 功能
